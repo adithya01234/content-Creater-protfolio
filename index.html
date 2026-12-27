@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adithya Bairumalla — Content Creator &amp; Video Editor Portfolio</title>
+  <meta name="description" content="Portfolio of Adithya Bairumalla — Content Creator &amp; Video Editor skilled in DSLR shooting, Premiere Pro, CapCut, Lightroom, Canva, and AI-assisted editing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>ADITHYA.</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#strengths">Strengths</a></li>
+        <li><a href="#journey">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="resume.html" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">View Resume</a>
+        <a href="assets/Adithya_Bairumalla_Resume.pdf" download="Adithya_Bairumalla_Resume.pdf" class="btn btn-primary btn-sm">Download Resume</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">
+            <span class="eyebrow-pulse" aria-hidden="true"></span>
+            Content Creator · Video Editor · Visual Storyteller
+          </span>
+          <h1>Hi, I'm <span class="gradient-text">Adithya Bairumalla</span>.<br />I craft stories people stop to watch.</h1>
+          <p class="hero-lead">
+            Hyderabad-based Content Creator &amp; Video Editor with 3 years of hands-on experience in DSLR photography &amp; videography, high-retention Reels &amp; Shorts, color grading, and AI-assisted post-production.
+          </p>
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-primary">Watch My Work</a>
+            <a href="assets/Adithya_Bairumalla_Resume.pdf" download="Adithya_Bairumalla_Resume.pdf" class="btn btn-secondary">Download Resume (PDF)</a>
+            <a href="https://www.youtube.com/@Ajay_Adithya01" target="_blank" rel="noopener" class="btn btn-secondary">YouTube Channel</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>3+ Years</strong>
+              <span>Personal Content Creation</span>
+            </div>
+            <div class="stat-item">
+              <strong>Short &amp; Long</strong>
+              <span>Reels, Shorts &amp; Vlogs</span>
+            </div>
+            <div class="stat-item">
+              <strong>20 Days</strong>
+              <span>Notice Period · Ready Soon</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-showcase">
+          <div class="showcase-card">
+            <div class="showcase-thumb-wrap">
+              <img src="assets/thumbnails/clip-0524.jpg" alt="Adithya Bairumalla Creator Intro Video" />
+              <button class="play-overlay" type="button" data-play-id="creator-intro" aria-label="Play Creator Intro Video">
+                <span class="play-btn-circle">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5v14l11-7z"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+            <div class="showcase-meta">
+              <div>
+                <h3>"Who I'm?" — Creator Intro</h3>
+                <p>Click to play featured intro reel · 0:13</p>
+              </div>
+              <span class="badge badge-accent">Featured Reel</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work / Video Showcase -->
+    <section id="work">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Selected Works</span>
+            <h2 class="section-title">Click any video to watch</h2>
+            <p class="section-sub">A mix of travel reels, street vlogs, creative VFX edits, and cultural storytelling shot and edited for social platforms.</p>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter portfolio videos">
+            <button class="filter-btn active" type="button" data-filter="all">All (6)</button>
+            <button class="filter-btn" type="button" data-filter="reels">Reels &amp; Travel</button>
+            <button class="filter-btn" type="button" data-filter="vlogs">Vlogs</button>
+            <button class="filter-btn" type="button" data-filter="vfx">VFX Edits</button>
+            <button class="filter-btn" type="button" data-filter="culture">Culture &amp; Heritage</button>
+          </div>
+        </div>
+
+        <div class="video-grid" id="videoGrid"></div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Toolkit &amp; Craft</span>
+            <h2 class="section-title">Skills &amp; Production Stack</h2>
+            <p class="section-sub">Combining classic camera fundamentals, fast social editing tools, and modern AI workflows.</p>
+          </div>
+        </div>
+
+        <div class="skills-grid">
+          <div class="glass-card">
+            <div class="skill-card-head">
+              <div class="icon-box" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                  <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                </svg>
+              </div>
+              <h3>Video &amp; Audio Post-Production</h3>
+            </div>
+            <div class="chip-list">
+              <span class="chip">Adobe Premiere Pro</span>
+              <span class="chip">CapCut</span>
+              <span class="chip">Color Grading</span>
+              <span class="chip">Adobe Podcast</span>
+              <span class="chip">Audio Cleanup</span>
+              <span class="chip">Subtitles &amp; Transitions</span>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="skill-card-head">
+              <div class="icon-box" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                  <circle cx="12" cy="13" r="4"></circle>
+                </svg>
+              </div>
+              <h3>Camera, Photo &amp; Visual Design</h3>
+            </div>
+            <div class="chip-list">
+              <span class="chip">DSLR Photography</span>
+              <span class="chip">DSLR Videography</span>
+              <span class="chip">Adobe Photoshop</span>
+              <span class="chip">Adobe Lightroom</span>
+              <span class="chip">Canva</span>
+              <span class="chip">Framing &amp; Lighting</span>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="skill-card-head">
+              <div class="icon-box" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+                </svg>
+              </div>
+              <h3>AI-Assisted Creator Workflow</h3>
+            </div>
+            <div class="chip-list">
+              <span class="chip">ElevenLabs</span>
+              <span class="chip">Claude</span>
+              <span class="chip">ChatGPT</span>
+              <span class="chip">Antigravity AI Video Editing</span>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="skill-card-head">
+              <div class="icon-box" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <h3>Content Strategy &amp; Productivity</h3>
+            </div>
+            <div class="chip-list">
+              <span class="chip">Hooks &amp; Scripting</span>
+              <span class="chip">Reels &amp; YouTube Shorts</span>
+              <span class="chip">Social Media Trends</span>
+              <span class="chip">40 WPM Typing</span>
+              <span class="chip">Asset Organization</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Strengths & Weaknesses -->
+    <section id="strengths">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Mindset &amp; Character</span>
+            <h2 class="section-title">Strengths &amp; Growth Area</h2>
+            <p class="section-sub">What I bring to a creative team—and the habit I am actively sharpening.</p>
+          </div>
+        </div>
+
+        <div class="sw-layout">
+          <div class="strengths-grid">
+            <div class="strength-item">
+              <h3>⚡ Quick Learner</h3>
+              <p>Adapts rapidly to new editing platforms, camera setups, brand guidelines, and evolving social media formats.</p>
+            </div>
+            <div class="strength-item">
+              <h3>🤝 Team Collaboration</h3>
+              <p>Works smoothly with marketing teams, on-camera talent, and crew to align creative ideas with content calendars.</p>
+            </div>
+            <div class="strength-item">
+              <h3>🎬 Visual Storytelling</h3>
+              <p>Builds attention-grabbing hooks, rhythmic cuts, clean audio, and color-graded visuals that hold viewer attention.</p>
+            </div>
+            <div class="strength-item">
+              <h3>🧭 Outdoor Adaptability</h3>
+              <p>Comfortable planning and shooting independently on-location across travel, street vlogs, heritage sites, and events.</p>
+            </div>
+          </div>
+
+          <aside class="weakness-card">
+            <div>
+              <span class="badge badge-accent" style="margin-bottom: 0.85rem;">Weakness &amp; Continuous Improvement</span>
+              <h3>Perfectionism in Details</h3>
+              <p>
+                Sometimes I focus too much on fine-tuning edits and details to make every frame turn out even better.
+              </p>
+            </div>
+            <div class="growth-note">
+              <strong>How I'm improving:</strong> I am actively structuring my workflow with time-boxed rough cuts and schedules so high quality meets fast, reliable delivery.
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Education -->
+    <section id="journey">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Background</span>
+            <h2 class="section-title">Experience &amp; Education</h2>
+          </div>
+        </div>
+
+        <div class="journey-grid">
+          <div class="glass-card">
+            <span class="badge badge-accent" style="margin-bottom: 0.8rem;">3 Years · Personal Projects</span>
+            <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem;">Content Creator &amp; Video Editor</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.25rem;">YouTube &amp; Short-Form Social Content</p>
+            <ul class="exp-list">
+              <li>Create original short-form and vlog video content and publish consistently on YouTube.</li>
+              <li>Shoot photos and videos outdoors and indoors using DSLR cameras and mobile rigs.</li>
+              <li>Edit videos in Adobe Premiere Pro and CapCut with color grading, transitions, and audio cleanup.</li>
+              <li>Design thumbnails and social graphics in Canva &amp; Photoshop, and color-treat photos in Lightroom.</li>
+            </ul>
+          </div>
+
+          <div class="glass-card">
+            <span class="badge" style="margin-bottom: 0.8rem;">Academic Record</span>
+            <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem;">Education</h3>
+            <div class="edu-items">
+              <div class="edu-row">
+                <div>
+                  <strong>B.Tech</strong>
+                  <span>Mother Theresa College of Engineering and Technology</span>
+                </div>
+                <span class="edu-score">70%</span>
+              </div>
+              <div class="edu-row">
+                <div>
+                  <strong>Intermediate</strong>
+                  <span>Higher Secondary Education</span>
+                </div>
+                <span class="edu-score">91%</span>
+              </div>
+              <div class="edu-row">
+                <div>
+                  <strong>Class 10</strong>
+                  <span>Secondary School Education</span>
+                </div>
+                <span class="edu-score">100%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <span class="section-kicker">Let's Create Together</span>
+            <h2 class="section-title" style="margin-bottom: 0.75rem;">Looking for a Content Creator &amp; Video Editor?</h2>
+            <p class="section-sub" style="margin-bottom: 1.5rem;">
+              Available for full-time creative roles, on-location shoots, Reels/Shorts production, and brand storytelling. Notice period: 20 days.
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+              <a href="mailto:adithyaajay952@gmail.com" class="btn btn-primary">Email Me</a>
+              <a href="assets/Adithya_Bairumalla_Resume.pdf" download="Adithya_Bairumalla_Resume.pdf" class="btn btn-secondary">Download Resume</a>
+            </div>
+          </div>
+
+          <div class="contact-meta">
+            <div class="contact-pill">
+              <div>
+                <span>Email</span>
+                <strong>adithyaajay952@gmail.com</strong>
+              </div>
+              <button class="copy-btn" id="copyEmailBtn" type="button">Copy</button>
+            </div>
+            <a class="contact-pill" href="https://www.youtube.com/@Ajay_Adithya01" target="_blank" rel="noopener">
+              <div>
+                <span>YouTube</span>
+                <strong>@Ajay_Adithya01</strong>
+              </div>
+              <span class="badge badge-accent">Visit ↗</span>
+            </a>
+            <div class="contact-pill">
+              <div>
+                <span>Base Location</span>
+                <strong>Ameerpet, Hyderabad, Telangana</strong>
+              </div>
+              <span class="badge">20-day notice</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Adithya Bairumalla · Content Creator &amp; Video Editor</span>
+      <span>Ameerpet, Hyderabad · <a href="resume.html" style="text-decoration: underline;">Printable Resume</a></span>
+    </div>
+  </footer>
+
+  <!-- Video Player Modal -->
+  <div class="modal" id="videoModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-top">
+        <div>
+          <h3 id="modalTitle">Video Title</h3>
+          <small id="modalMeta" style="color: var(--text-muted); font-size: 0.8rem;"></small>
+        </div>
+        <button class="modal-close" id="modalClose" type="button" aria-label="Close video player">&times;</button>
+      </div>
+      <div class="modal-stage">
+        <video id="modalVideo" controls playsinline preload="metadata"></video>
+      </div>
+      <div class="modal-foot">
+        <p id="modalDesc"></p>
+        <div class="modal-nav">
+          <button class="btn btn-secondary btn-sm" id="prevVideoBtn" type="button">← Prev</button>
+          <button class="btn btn-primary btn-sm" id="nextVideoBtn" type="button">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

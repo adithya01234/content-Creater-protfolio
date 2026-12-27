@@ -1,0 +1,3 @@
+# Ignore unused raw media files in the project root (optimized web assets live in assets/)
+/*.mp4
+/*.jpg

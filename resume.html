@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adithya Bairumalla — Resume (Content Creator &amp; Video Editor)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --soft: #64748b;
+      --line: #e2e8f0;
+      --accent: #d97706;
+      --accent-dark: #b45309;
+      --tint: #fffbeb;
+      --bg-page: #f1f5f9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-page);
+      color: var(--ink);
+      line-height: 1.48;
+      padding: 24px 16px 40px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 16px;
+      border-radius: 12px;
+    }
+
+    .toolbar span {
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .tbtn {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .tbtn-primary {
+      background: #f59e0b;
+      color: #0f172a;
+      border-color: #f59e0b;
+    }
+
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+      overflow: hidden;
+    }
+
+    .top-bar {
+      height: 7px;
+      background: linear-gradient(90deg, #b45309, #f59e0b, #ea580c);
+    }
+
+    .header {
+      padding: 22px 28px 16px;
+      border-bottom: 1.5px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .header h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 27px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .header .role {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .contact-grid {
+      text-align: right;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .contact-grid a {
+      color: var(--accent-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .notice-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--tint);
+      border: 1px solid #fde68a;
+      color: var(--accent-dark);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .content {
+      padding: 18px 28px 22px;
+      display: grid;
+      grid-template-columns: 1.48fr 0.92fr;
+      gap: 22px;
+    }
+
+    .section {
+      margin-bottom: 15px;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .sec-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent-dark);
+      border-bottom: 1.5px solid var(--line);
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+    }
+
+    p {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .exp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .exp-head h3 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .exp-head span {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--soft);
+    }
+
+    .sub-meta {
+      font-size: 11.2px;
+      font-weight: 600;
+      color: var(--accent-dark);
+      margin-bottom: 6px;
+    }
+
+    ul.bullets {
+      list-style: none;
+      display: grid;
+      gap: 4.5px;
+    }
+
+    ul.bullets li {
+      position: relative;
+      padding-left: 12px;
+      font-size: 11.3px;
+      color: var(--muted);
+    }
+
+    ul.bullets li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .proj-item {
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      margin-bottom: 7px;
+      background: #fafafa;
+    }
+
+    .proj-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .proj-item strong {
+      display: block;
+      font-size: 11.5px;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .proj-item span {
+      display: block;
+      font-size: 10.8px;
+      color: var(--muted);
+    }
+
+    .skill-group {
+      margin-bottom: 9px;
+    }
+
+    .skill-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-group strong {
+      display: block;
+      font-size: 11.2px;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .tag {
+      font-size: 10.4px;
+      font-weight: 600;
+      padding: 2.5px 7px;
+      border-radius: 5px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .edu-card {
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .edu-card:last-child {
+      border-bottom: none;
+    }
+
+    .edu-card strong {
+      font-size: 11.4px;
+      color: var(--ink);
+      display: block;
+    }
+
+    .edu-card span {
+      font-size: 10.5px;
+      color: var(--soft);
+    }
+
+    .edu-pct {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      white-space: nowrap;
+    }
+
+    .highlight-box {
+      background: var(--tint);
+      border: 1px solid #fde68a;
+      border-radius: 7px;
+      padding: 9px 11px;
+    }
+
+    .highlight-box p {
+      font-size: 10.9px;
+      color: #78350f;
+    }
+
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    @media (max-width: 680px) {
+      .sheet {
+        width: 100%;
+        min-height: auto;
+      }
+
+      .header,
+      .content {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+      }
+
+      .contact-grid {
+        text-align: left;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .sheet {
+        box-shadow: none;
+        border-radius: 0;
+        width: 210mm;
+        height: 297mm;
+        min-height: 297mm;
+        overflow: hidden;
+      }
+
+      .header {
+        flex-direction: row !important;
+        padding: 18px 24px 14px;
+      }
+
+      .contact-grid {
+        text-align: right !important;
+      }
+
+      .content {
+        grid-template-columns: 1.45fr 0.95fr !important;
+        padding: 15px 24px 16px;
+        gap: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span>Tailored Resume — Content Creator &amp; Video Editor (Red Rush Ventures)</span>
+    <div class="toolbar-actions">
+      <a class="tbtn" href="index.html">← Back to Portfolio</a>
+      <a class="tbtn tbtn-primary" href="assets/Adithya_Bairumalla_Resume.pdf" download="Adithya_Bairumalla_Resume.pdf">Download PDF</a>
+      <button class="tbtn" type="button" onclick="window.print()">Print</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <div class="top-bar"></div>
+
+    <header class="header">
+      <div>
+        <h1>Adithya Bairumalla</h1>
+        <div class="role">Content Creator &amp; Video Editor</div>
+        <span class="notice-pill">Notice Period: 20 Days · Ready for Gandipet &amp; Vikarabad Shoots</span>
+      </div>
+
+      <div class="contact-grid">
+        <div>Ameerpet, Hyderabad, Telangana</div>
+        <div><a href="mailto:adithyaajay952@gmail.com">adithyaajay952@gmail.com</a></div>
+        <div>Portfolio: <a href="https://adithya01234.github.io/content-Creater-protfolio/" target="_blank" rel="noopener">adithya01234.github.io/content-Creater-protfolio</a></div>
+        <div>YouTube: <a href="https://www.youtube.com/@Ajay_Adithya01" target="_blank" rel="noopener">youtube.com/@Ajay_Adithya01</a></div>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- Left Main Column -->
+      <div>
+        <section class="section">
+          <h2 class="sec-title">Profile Summary</h2>
+          <p>
+            Creative Content Creator &amp; Video Editor with 3 years of hands-on experience planning, shooting, and editing engaging short-form Reels, YouTube Shorts, and lifestyle vlogs. Skilled in DSLR photography and videography, Adobe Premiere Pro, CapCut, Canva, Lightroom, color grading, and AI-assisted production. Eager to capture outdoor adventure activities, resort stays, events, and guest experiences across Red Rush Adventure Park (Gandipet) and Red Rush Adventure Resort (Ananthagiri Hills, Vikarabad).
+          </p>
+        </section>
+
+        <section class="section">
+          <h2 class="sec-title">Content Creation Experience</h2>
+          <div class="exp-head">
+            <h3>Content Creator &amp; Video Editor</h3>
+            <span>3 Years · Personal &amp; Field Projects</span>
+          </div>
+          <div class="sub-meta">YouTube Shorts, Reels, Travel &amp; Cultural Storytelling</div>
+          <ul class="bullets">
+            <li>Plan and execute on-location photo and video shoots using DSLR cameras and mobile rigs, developing hooks, pacing, and visual concepts.</li>
+            <li>Edit high-retention Reels, Shorts, and vlogs in Adobe Premiere Pro and CapCut with subtitles, transitions, motion effects, color grading, and audio cleanup via Adobe Podcast.</li>
+            <li>Design social graphics and thumbnails in Canva and Adobe Photoshop, and color-treat photography in Adobe Lightroom.</li>
+            <li>Maintain organized raw footage, project timelines, and platform-ready vertical (9:16) and landscape (16:9) exports for consistent delivery.</li>
+          </ul>
+        </section>
+
+        <section class="section">
+          <h2 class="sec-title">Selected Portfolio Highlights</h2>
+
+          <div class="proj-item">
+            <strong>"Last Journey" — Sunrise Travel Reel (0:42 · 9:16)</strong>
+            <span>Built an attention-hooking 5:18 AM opening transitioning into warm color-graded train travel B-roll and rhythmic pacing.</span>
+          </div>
+
+          <div class="proj-item">
+            <strong>Ancient Shiva Temple, Manthani — Heritage Short (1:01 · 9:16)</strong>
+            <span>On-location outdoor heritage shoot highlighting stone architecture, atmospheric sound design, and storytelling for YouTube Shorts.</span>
+          </div>
+
+          <div class="proj-item">
+            <strong>IntouchCX Interview Day Vlog (0:59 · 9:16)</strong>
+            <span>Real-world street vlog featuring fast story cuts, clean dialogue audio, and engaging candid framing.</span>
+          </div>
+
+          <div class="proj-item">
+            <strong>Saddula Bathukamma Celebrations &amp; 3D VFX Edits</strong>
+            <span>Produced vibrant family/cultural event coverage alongside creative masking/compositing motion edits and a "Who I'm?" creator intro reel.</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Sidebar Column -->
+      <div>
+        <section class="section">
+          <h2 class="sec-title">Core Skills &amp; Tools</h2>
+
+          <div class="skill-group">
+            <strong>Video &amp; Audio Editing</strong>
+            <div class="tags">
+              <span class="tag">Adobe Premiere Pro</span>
+              <span class="tag">CapCut</span>
+              <span class="tag">Color Grading</span>
+              <span class="tag">Adobe Podcast</span>
+              <span class="tag">Subtitles &amp; SFX</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <strong>Photography &amp; Design</strong>
+            <div class="tags">
+              <span class="tag">DSLR Shooting</span>
+              <span class="tag">Canva</span>
+              <span class="tag">Adobe Photoshop</span>
+              <span class="tag">Adobe Lightroom</span>
+              <span class="tag">Framing &amp; Lighting</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <strong>AI &amp; Content Workflow</strong>
+            <div class="tags">
+              <span class="tag">ElevenLabs</span>
+              <span class="tag">Claude &amp; ChatGPT</span>
+              <span class="tag">Antigravity AI</span>
+              <span class="tag">Hooks &amp; Scripts</span>
+              <span class="tag">40 WPM Typing</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="sec-title">Strengths &amp; Growth Focus</h2>
+          <ul class="bullets" style="margin-bottom: 8px;">
+            <li><strong>Quick Learner:</strong> Rapidly picks up new editing tools (including fast transition to Filmora), camera setups, and social trends.</li>
+            <li><strong>Team Collaboration:</strong> Coordinates smoothly with marketing teams and on-site guests to meet content calendars.</li>
+            <li><strong>Outdoor Adaptability:</strong> Comfortable shooting independently in outdoor venues, travel routes, and live events.</li>
+            <li><strong>Visual Storytelling:</strong> Focused on strong hooks, clean pacing, and audience-focused edits.</li>
+          </ul>
+          <div class="highlight-box">
+            <p><strong>Growth Area:</strong> Sometimes focuses deeply on perfecting fine details; actively using structured timelines to balance high craft with fast delivery.</p>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="sec-title">Role Alignment (Red Rush)</h2>
+          <ul class="bullets">
+            <li>Flexible to travel between <strong>Gandipet (Hyderabad)</strong> and <strong>Ananthagiri Hills (Vikarabad)</strong>.</li>
+            <li>Available for scheduled <strong>weekend and event shoots</strong>.</li>
+          </ul>
+        </section>
+
+        <section class="section">
+          <h2 class="sec-title">Education</h2>
+          <div class="edu-card">
+            <div>
+              <strong>B.Tech</strong>
+              <span>Mother Theresa College of Engineering &amp; Technology</span>
+            </div>
+            <span class="edu-pct">70%</span>
+          </div>
+          <div class="edu-card">
+            <div>
+              <strong>Intermediate</strong>
+              <span>Higher Secondary</span>
+            </div>
+            <span class="edu-pct">91%</span>
+          </div>
+          <div class="edu-card">
+            <div>
+              <strong>Class 10</strong>
+              <span>Secondary School</span>
+            </div>
+            <span class="edu-pct">100%</span>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
