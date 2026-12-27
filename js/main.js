@@ -67,19 +67,66 @@ const PROJECTS = [
   }
 ];
 
-// O(1) lookup structures: id -> index & category -> Set of card DOM nodes
+const THUMBS = [
+  {
+    title: "Airtel AirFiber — 1 Year Honest Review",
+    categoryLabel: "Tech Review Thumbnail",
+    tools: ["Photoshop", "Composite", "Telugu Typography"],
+    description: "High-impact warrior-themed product review thumbnail with feature badges and bold Telugu & English hierarchy.",
+    image: "assets/designs/airtel-airfiber.webp"
+  },
+  {
+    title: "Narasimha Swamy Temple — Bisugirsharif",
+    categoryLabel: "Travel & Heritage Thumbnail",
+    tools: ["Photoshop", "Color Blend", "Cutout"],
+    description: "Vibrant devotional & travel vlog thumbnail balancing subject cutout, temple scenery, and rich golden-hour lighting.",
+    image: "assets/designs/narasimha-temple.webp"
+  },
+  {
+    title: "Kesavananda Bharati Case (1973) Explainer",
+    categoryLabel: "History & Documentary Thumbnail",
+    tools: ["Photoshop", "Story Layout", "Contrast"],
+    description: "Dramatic courtroom storytelling thumbnail combining historical monochrome elements, warm lighting, and curiosity-driven headline.",
+    image: "assets/designs/kesavananda-case.webp"
+  },
+  {
+    title: "7 Minutes After Death — Brain Science",
+    categoryLabel: "Mystery & Science Thumbnail",
+    tools: ["Photoshop", "Glow Effects", "CTR Hook"],
+    description: "High-curiosity mystery thumbnail using dramatic facial expression, giant yellow focal typography, and hospital backdrop.",
+    image: "assets/designs/brain-7-minutes.webp"
+  },
+  {
+    title: "BSNL Network Coverage Check (TRAI)",
+    categoryLabel: "Tech Guide Thumbnail",
+    tools: ["Canva", "Photoshop", "UI Mockup"],
+    description: "Clean informational thumbnail pairing a mobile coverage map mockup, checklist callouts, and bright outdoor contrast.",
+    image: "assets/designs/bsnl-network.webp"
+  },
+  {
+    title: "Nehru Zoo Park — Reptile House Vlog",
+    categoryLabel: "Adventure & Vlog Thumbnail",
+    tools: ["Photoshop", "3D Text", "Subject Cutout"],
+    description: "Expressive reaction thumbnail with textured snake-themed lettering and dynamic directional cue for high click-through.",
+    image: "assets/designs/nehru-zoo-reptiles.webp"
+  }
+];
+
 const projectIndexMap = new Map(PROJECTS.map((p, i) => [p.id, i]));
 const categoryCardsMap = new Map();
 const allCards = [];
 
 const videoGrid = document.getElementById("videoGrid");
+const thumbGrid = document.getElementById("thumbGrid");
 const filterBar = document.querySelector(".filter-bar");
 const modal = document.getElementById("videoModal");
 const modalVideo = document.getElementById("modalVideo");
+const modalImage = document.getElementById("modalImage");
 const modalTitle = document.getElementById("modalTitle");
 const modalDesc = document.getElementById("modalDesc");
 const modalMeta = document.getElementById("modalMeta");
 
+let modalMode = "video";
 let currentIndex = 0;
 
 function initGrid() {
@@ -117,6 +164,30 @@ function initGrid() {
   videoGrid.appendChild(frag);
 }
 
+function initThumbs() {
+  if (!thumbGrid) return;
+  const frag = document.createDocumentFragment();
+
+  for (let i = 0; i < THUMBS.length; i++) {
+    const item = THUMBS[i];
+    const card = document.createElement("article");
+    card.className = "thumb-card";
+    card.innerHTML =
+      `<button class="thumb-media" type="button" aria-label="View ${item.title}" data-thumb-index="${i}">` +
+        `<img src="${item.image}" alt="${item.title}" width="800" height="450" loading="lazy" decoding="async" />` +
+        `<span class="thumb-zoom-pill">View Full ↗</span>` +
+      `</button>` +
+      `<div class="video-body">` +
+        `<h3 class="video-title">${item.title}</h3>` +
+        `<p class="video-desc">${item.description}</p>` +
+        `<div class="video-tags">${item.tools.map((t) => `<span class="badge">${t}</span>`).join("")}</div>` +
+      `</div>`;
+    frag.appendChild(card);
+  }
+
+  thumbGrid.appendChild(frag);
+}
+
 function applyFilter(filter) {
   const activeSet = filter === "all" ? null : categoryCardsMap.get(filter);
   for (let i = 0; i < allCards.length; i++) {
@@ -125,9 +196,13 @@ function applyFilter(filter) {
   }
 }
 
-function openModal(index) {
+function openVideoModal(index) {
+  modalMode = "video";
   currentIndex = (index + PROJECTS.length) % PROJECTS.length;
   const item = PROJECTS[currentIndex];
+  modalImage.hidden = true;
+  modalImage.removeAttribute("src");
+  modalVideo.hidden = false;
   modalTitle.textContent = item.title;
   modalDesc.textContent = item.description;
   modalMeta.textContent = `${item.categoryLabel} · ${item.duration} · ${item.tools.join(" / ")}`;
@@ -139,16 +214,39 @@ function openModal(index) {
   modalVideo.play().catch(() => {});
 }
 
+function openThumbModal(index) {
+  modalMode = "thumb";
+  currentIndex = (index + THUMBS.length) % THUMBS.length;
+  const item = THUMBS[currentIndex];
+  modalVideo.pause();
+  modalVideo.removeAttribute("src");
+  modalVideo.hidden = true;
+  modalImage.hidden = false;
+  modalImage.src = item.image;
+  modalImage.alt = item.title;
+  modalTitle.textContent = item.title;
+  modalDesc.textContent = item.description;
+  modalMeta.textContent = `${item.categoryLabel} · ${item.tools.join(" / ")}`;
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function stepModal(delta) {
+  if (modalMode === "video") openVideoModal(currentIndex + delta);
+  else openThumbModal(currentIndex + delta);
+}
+
 function closeModal() {
   modalVideo.pause();
   modalVideo.removeAttribute("src");
   modalVideo.load();
+  modalImage.removeAttribute("src");
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
 }
 
-// Single delegated click listeners (minimal memory & fast interaction)
 filterBar?.addEventListener("click", (e) => {
   const btn = e.target.closest(".filter-btn");
   if (!btn) return;
@@ -159,25 +257,30 @@ filterBar?.addEventListener("click", (e) => {
 
 videoGrid?.addEventListener("click", (e) => {
   const playBtn = e.target.closest("[data-play-index]");
-  if (playBtn) openModal(Number(playBtn.dataset.playIndex));
+  if (playBtn) openVideoModal(Number(playBtn.dataset.playIndex));
+});
+
+thumbGrid?.addEventListener("click", (e) => {
+  const thumbBtn = e.target.closest("[data-thumb-index]");
+  if (thumbBtn) openThumbModal(Number(thumbBtn.dataset.thumbIndex));
 });
 
 document.querySelector("[data-play-id]")?.addEventListener("click", (e) => {
   const idx = projectIndexMap.get(e.currentTarget.dataset.playId);
-  if (idx !== undefined) openModal(idx);
+  if (idx !== undefined) openVideoModal(idx);
 });
 
 modal?.addEventListener("click", (e) => {
   if (e.target === modal || e.target.closest("#modalClose")) closeModal();
-  else if (e.target.closest("#prevVideoBtn")) openModal(currentIndex - 1);
-  else if (e.target.closest("#nextVideoBtn")) openModal(currentIndex + 1);
+  else if (e.target.closest("#prevVideoBtn")) stepModal(-1);
+  else if (e.target.closest("#nextVideoBtn")) stepModal(1);
 });
 
 document.addEventListener("keydown", (e) => {
   if (!modal.classList.contains("open")) return;
   if (e.key === "Escape") closeModal();
-  else if (e.key === "ArrowLeft") openModal(currentIndex - 1);
-  else if (e.key === "ArrowRight") openModal(currentIndex + 1);
+  else if (e.key === "ArrowLeft") stepModal(-1);
+  else if (e.key === "ArrowRight") stepModal(1);
 });
 
 const menuToggle = document.getElementById("menuToggle");
@@ -199,3 +302,4 @@ copyEmailBtn?.addEventListener("click", async () => {
 });
 
 initGrid();
+initThumbs();

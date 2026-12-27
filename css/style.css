@@ -288,6 +288,34 @@ section { padding: 3.5rem 0; }
 .video-desc { font-size: 0.86rem; color: var(--text-muted); flex: 1; }
 .video-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.25rem; }
 
+/* YouTube Thumbnails Grid */
+.thumb-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.35rem; }
+.thumb-card {
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+.thumb-card:hover { transform: translateY(-4px); border-color: var(--border-strong); }
+.thumb-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #05070a; border: none; width: 100%; padding: 0; }
+.thumb-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+.thumb-card:hover .thumb-media img { transform: scale(1.04); }
+.thumb-zoom-pill {
+  position: absolute;
+  right: 0.65rem;
+  bottom: 0.65rem;
+  padding: 0.24rem 0.62rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  background: rgba(9, 11, 16, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f8fafc;
+}
+
 /* Skills, Strengths, Journey */
 .skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
 .glass-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.45rem; }
@@ -378,20 +406,21 @@ footer { padding: 1.75rem 0 2.25rem; border-top: 1px solid var(--border); color:
 .modal-close { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.06); color: var(--text); font-size: 1.2rem; display: inline-flex; align-items: center; justify-content: center; }
 
 .modal-stage { background: #030407; display: flex; align-items: center; justify-content: center; padding: 0.65rem; max-height: 70vh; }
-.modal-stage video { max-width: 100%; max-height: 66vh; border-radius: 8px; outline: none; background: #000; }
+.modal-stage video, .modal-stage img { max-width: 100%; max-height: 66vh; border-radius: 8px; outline: none; background: #000; }
+.modal-stage [hidden] { display: none !important; }
 .modal-foot { padding: 0.9rem 1.25rem; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.9rem; }
 .modal-foot p { font-size: 0.86rem; color: var(--text-muted); max-width: 58ch; }
 .modal-nav { display: flex; gap: 0.55rem; }
 
 @media (max-width: 980px) {
   .hero-grid, .sw-layout, .journey-grid, .contact-box { grid-template-columns: 1fr; }
-  .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .video-grid, .thumb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 720px) {
   .nav-links, .nav-actions .btn-secondary { display: none; }
   .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0; background: #0d111a; border-bottom: 1px solid var(--border); padding: 1.15rem; gap: 0.95rem; }
   .menu-toggle { display: inline-flex; }
-  .video-grid, .skills-grid, .strengths-grid, .hero-stats { grid-template-columns: 1fr; }
+  .video-grid, .thumb-grid, .skills-grid, .strengths-grid, .hero-stats { grid-template-columns: 1fr; }
   .contact-box { padding: 1.4rem; }
 }

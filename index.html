@@ -17,7 +17,8 @@
       </a>
 
       <ul class="nav-links" id="navLinks">
-        <li><a href="#work">Work</a></li>
+        <li><a href="#work">Videos</a></li>
+        <li><a href="#thumbnails">Thumbnails</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#strengths">Strengths</a></li>
         <li><a href="#journey">Experience</a></li>
@@ -113,6 +114,20 @@
         </div>
 
         <div class="video-grid" id="videoGrid"></div>
+      </div>
+    </section>
+
+    <section id="thumbnails" class="lazy-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Graphic &amp; CTR Design</span>
+            <h2 class="section-title">YouTube Thumbnails</h2>
+            <p class="section-sub">High-contrast custom thumbnails designed for click-through rate, storytelling, and visual hooks. Click any thumbnail to view full size.</p>
+          </div>
+        </div>
+
+        <div class="thumb-grid" id="thumbGrid"></div>
       </div>
     </section>
 
@@ -364,6 +379,7 @@
       </div>
       <div class="modal-stage">
         <video id="modalVideo" controls playsinline preload="none"></video>
+        <img id="modalImage" alt="" hidden />
       </div>
       <div class="modal-foot">
         <p id="modalDesc"></p>
