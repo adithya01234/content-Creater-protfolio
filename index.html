@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Adithya Bairumalla — Content Creator &amp; Video Editor Portfolio</title>
   <meta name="description" content="Portfolio of Adithya Bairumalla — Content Creator &amp; Video Editor skilled in DSLR shooting, Premiere Pro, CapCut, Lightroom, Canva, and AI-assisted editing." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/thumbnails/clip-0524.webp" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -41,7 +39,6 @@
   </header>
 
   <main id="top">
-    <!-- Hero -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
@@ -77,7 +74,7 @@
         <div class="hero-showcase">
           <div class="showcase-card">
             <div class="showcase-thumb-wrap">
-              <img src="assets/thumbnails/clip-0524.jpg" alt="Adithya Bairumalla Creator Intro Video" />
+              <img src="assets/thumbnails/clip-0524.webp" alt="Adithya Bairumalla Creator Intro Video" width="800" height="450" fetchpriority="high" decoding="async" />
               <button class="play-overlay" type="button" data-play-id="creator-intro" aria-label="Play Creator Intro Video">
                 <span class="play-btn-circle">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -98,7 +95,6 @@
       </div>
     </section>
 
-    <!-- Work / Video Showcase -->
     <section id="work">
       <div class="container">
         <div class="section-header">
@@ -120,8 +116,7 @@
       </div>
     </section>
 
-    <!-- Skills -->
-    <section id="skills">
+    <section id="skills" class="lazy-section">
       <div class="container">
         <div class="section-header">
           <div>
@@ -135,7 +130,7 @@
           <div class="glass-card">
             <div class="skill-card-head">
               <div class="icon-box" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <polygon points="23 7 16 12 23 17 23 7"></polygon>
                   <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
                 </svg>
@@ -155,7 +150,7 @@
           <div class="glass-card">
             <div class="skill-card-head">
               <div class="icon-box" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
                   <circle cx="12" cy="13" r="4"></circle>
                 </svg>
@@ -175,7 +170,7 @@
           <div class="glass-card">
             <div class="skill-card-head">
               <div class="icon-box" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
                 </svg>
               </div>
@@ -192,7 +187,7 @@
           <div class="glass-card">
             <div class="skill-card-head">
               <div class="icon-box" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <circle cx="12" cy="12" r="10"></circle>
                   <polyline points="12 6 12 12 16 14"></polyline>
                 </svg>
@@ -211,8 +206,7 @@
       </div>
     </section>
 
-    <!-- Strengths & Weaknesses -->
-    <section id="strengths">
+    <section id="strengths" class="lazy-section">
       <div class="container">
         <div class="section-header">
           <div>
@@ -244,11 +238,9 @@
 
           <aside class="weakness-card">
             <div>
-              <span class="badge badge-accent" style="margin-bottom: 0.85rem;">Weakness &amp; Continuous Improvement</span>
+              <span class="badge badge-accent" style="margin-bottom: 0.75rem;">Weakness &amp; Continuous Improvement</span>
               <h3>Perfectionism in Details</h3>
-              <p>
-                Sometimes I focus too much on fine-tuning edits and details to make every frame turn out even better.
-              </p>
+              <p>Sometimes I focus too much on fine-tuning edits and details to make every frame turn out even better.</p>
             </div>
             <div class="growth-note">
               <strong>How I'm improving:</strong> I am actively structuring my workflow with time-boxed rough cuts and schedules so high quality meets fast, reliable delivery.
@@ -258,8 +250,7 @@
       </div>
     </section>
 
-    <!-- Experience & Education -->
-    <section id="journey">
+    <section id="journey" class="lazy-section">
       <div class="container">
         <div class="section-header">
           <div>
@@ -270,9 +261,9 @@
 
         <div class="journey-grid">
           <div class="glass-card">
-            <span class="badge badge-accent" style="margin-bottom: 0.8rem;">3 Years · Personal Projects</span>
-            <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem;">Content Creator &amp; Video Editor</h3>
-            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.25rem;">YouTube &amp; Short-Form Social Content</p>
+            <span class="badge badge-accent" style="margin-bottom: 0.75rem;">3 Years · Personal Projects</span>
+            <h3 style="font-size: 1.2rem;">Content Creator &amp; Video Editor</h3>
+            <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 0.2rem;">YouTube &amp; Short-Form Social Content</p>
             <ul class="exp-list">
               <li>Create original short-form and vlog video content and publish consistently on YouTube.</li>
               <li>Shoot photos and videos outdoors and indoors using DSLR cameras and mobile rigs.</li>
@@ -282,8 +273,8 @@
           </div>
 
           <div class="glass-card">
-            <span class="badge" style="margin-bottom: 0.8rem;">Academic Record</span>
-            <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem;">Education</h3>
+            <span class="badge" style="margin-bottom: 0.75rem;">Academic Record</span>
+            <h3 style="font-size: 1.2rem;">Education</h3>
             <div class="edu-items">
               <div class="edu-row">
                 <div>
@@ -312,17 +303,16 @@
       </div>
     </section>
 
-    <!-- Contact -->
-    <section id="contact">
+    <section id="contact" class="lazy-section">
       <div class="container">
         <div class="contact-box">
           <div>
             <span class="section-kicker">Let's Create Together</span>
-            <h2 class="section-title" style="margin-bottom: 0.75rem;">Looking for a Content Creator &amp; Video Editor?</h2>
-            <p class="section-sub" style="margin-bottom: 1.5rem;">
+            <h2 class="section-title" style="margin-bottom: 0.65rem;">Looking for a Content Creator &amp; Video Editor?</h2>
+            <p class="section-sub" style="margin-bottom: 1.35rem;">
               Available for full-time creative roles, on-location shoots, Reels/Shorts production, and brand storytelling. Notice period: 20 days.
             </p>
-            <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+            <div style="display: flex; flex-wrap: wrap; gap: 0.7rem;">
               <a href="mailto:adithyaajay952@gmail.com" class="btn btn-primary">Email Me</a>
               <a href="assets/Adithya_Bairumalla_Resume.pdf" download="Adithya_Bairumalla_Resume.pdf" class="btn btn-secondary">Download Resume</a>
             </div>
@@ -363,7 +353,6 @@
     </div>
   </footer>
 
-  <!-- Video Player Modal -->
   <div class="modal" id="videoModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-dialog">
       <div class="modal-top">
@@ -374,7 +363,7 @@
         <button class="modal-close" id="modalClose" type="button" aria-label="Close video player">&times;</button>
       </div>
       <div class="modal-stage">
-        <video id="modalVideo" controls playsinline preload="metadata"></video>
+        <video id="modalVideo" controls playsinline preload="none"></video>
       </div>
       <div class="modal-foot">
         <p id="modalDesc"></p>
@@ -386,6 +375,6 @@
     </div>
   </div>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>

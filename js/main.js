@@ -1,147 +1,138 @@
-const projects = [
+const PROJECTS = [
   {
     id: "creator-intro",
     title: '"Who I\'m?" — Creator Intro Reel',
     category: "reels",
     categoryLabel: "Creator Intro",
-    orientation: "landscape",
     duration: "0:13",
     tools: ["CapCut", "Depth Masking", "Color Grade"],
-    description:
-      "Fast-paced outdoor introduction reel featuring behind-subject kinetic typography, clean framing, and crisp pacing.",
+    description: "Fast-paced outdoor introduction reel featuring behind-subject kinetic typography, clean framing, and crisp pacing.",
     video: "assets/videos/creator-intro.mp4",
-    thumb: "assets/thumbnails/clip-0524.jpg"
+    thumb: "assets/thumbnails/clip-0524.webp"
   },
   {
     id: "last-journey",
     title: '"Last Journey" — Sunrise Train Travel Reel',
     category: "reels",
     categoryLabel: "Travel & Reels",
-    orientation: "portrait",
     duration: "0:42",
     tools: ["CapCut", "Story Hook", "Warm Grade"],
-    description:
-      "Starts with a 5:18 AM alarm hook and transitions into golden-hour train window B-roll synced to emotional pacing.",
+    description: "Starts with a 5:18 AM alarm hook and transitions into golden-hour train window B-roll synced to emotional pacing.",
     video: "assets/videos/last-journey.mp4",
-    thumb: "assets/thumbnails/last-journey.jpg"
+    thumb: "assets/thumbnails/last-journey.webp"
   },
   {
     id: "intouchcx-vlog",
     title: "IntouchCX Interview Day Vlog",
     category: "vlogs",
     categoryLabel: "Vlog & Storytelling",
-    orientation: "portrait",
     duration: "0:59",
     tools: ["Antigravity AI", "Premiere Pro", "Audio Cleanup"],
-    description:
-      "Real-world street vlog documenting an interview day journey with tight story cuts, dialogue clarity, and natural energy.",
+    description: "Real-world street vlog documenting an interview day journey with tight story cuts, dialogue clarity, and natural energy.",
     video: "assets/videos/intouchcx-vlog.mp4",
-    thumb: "assets/thumbnails/intouchcx-vlog.jpg"
+    thumb: "assets/thumbnails/intouchcx-vlog.webp"
   },
   {
     id: "krishna-vfx",
     title: "3D Screen-Break Hand Reach VFX Edit",
     category: "vfx",
     categoryLabel: "VFX & Creative Edit",
-    orientation: "portrait",
     duration: "0:16",
     tools: ["CapCut", "Compositing", "Masking"],
-    description:
-      "Creative visual-effects short blending physical camera framing with a layered hand-reach transition emerging from the laptop screen.",
+    description: "Creative visual-effects short blending physical camera framing with a layered hand-reach transition emerging from the laptop screen.",
     video: "assets/videos/krishna-vfx-edit.mp4",
-    thumb: "assets/thumbnails/clip-0510.jpg"
+    thumb: "assets/thumbnails/clip-0510.webp"
   },
   {
     id: "saddula-bathukamma",
     title: "Saddula Bathukamma Celebrations — Home Vlog",
     category: "culture",
     categoryLabel: "Culture & Lifestyle",
-    orientation: "portrait",
     duration: "0:54",
     tools: ["YouTube Shorts", "Storytelling", "Color Tone"],
-    description:
-      "Warm family festival short capturing traditional floral Bathukamma crafting, celebrations, and vibrant cultural detail.",
+    description: "Warm family festival short capturing traditional floral Bathukamma crafting, celebrations, and vibrant cultural detail.",
     video: "assets/videos/saddula-bathukamma.mp4",
-    thumb: "assets/thumbnails/saddula-bathukamma.jpg"
+    thumb: "assets/thumbnails/saddula-bathukamma.webp"
   },
   {
     id: "manthani-temple",
     title: "Ancient Shiva Temple, Manthani — Heritage Short",
     category: "culture",
     categoryLabel: "Heritage & Travel",
-    orientation: "portrait",
     duration: "1:01",
     tools: ["DSLR / Mobile", "Sound Design", "YouTube Shorts"],
-    description:
-      "Atmospheric heritage short exploring the centuries-old Sri Shaileshwara Siddheshwara Temple architecture and sanctum.",
+    description: "Atmospheric heritage short exploring the centuries-old Sri Shaileshwara Siddheshwara Temple architecture and sanctum.",
     video: "assets/videos/manthani-temple.mp4",
-    thumb: "assets/thumbnails/manthani-temple.jpg"
+    thumb: "assets/thumbnails/manthani-temple.webp"
   }
 ];
 
+// O(1) lookup structures: id -> index & category -> Set of card DOM nodes
+const projectIndexMap = new Map(PROJECTS.map((p, i) => [p.id, i]));
+const categoryCardsMap = new Map();
+const allCards = [];
+
 const videoGrid = document.getElementById("videoGrid");
-const filterButtons = document.querySelectorAll(".filter-btn");
+const filterBar = document.querySelector(".filter-bar");
 const modal = document.getElementById("videoModal");
 const modalVideo = document.getElementById("modalVideo");
 const modalTitle = document.getElementById("modalTitle");
 const modalDesc = document.getElementById("modalDesc");
 const modalMeta = document.getElementById("modalMeta");
-const modalClose = document.getElementById("modalClose");
-const prevVideoBtn = document.getElementById("prevVideoBtn");
-const nextVideoBtn = document.getElementById("nextVideoBtn");
 
 let currentIndex = 0;
 
-function renderProjects(filter = "all") {
+function initGrid() {
   if (!videoGrid) return;
-  videoGrid.innerHTML = "";
+  const frag = document.createDocumentFragment();
 
-  projects.forEach((item, index) => {
-    const matches = filter === "all" || item.category === filter;
+  for (let i = 0; i < PROJECTS.length; i++) {
+    const item = PROJECTS[i];
     const card = document.createElement("article");
-    card.className = `video-card${matches ? "" : " is-hidden"}`;
-    card.dataset.orientation = item.orientation;
-    card.innerHTML = `
-      <div class="video-thumb">
-        <div class="video-badges-top">
-          <span class="pill-dark">${item.categoryLabel}</span>
-          <span class="pill-dark">${item.duration}</span>
-        </div>
-        <img src="${item.thumb}" alt="${item.title}" loading="lazy" />
-        <button class="play-overlay" type="button" aria-label="Play ${item.title}" data-index="${index}">
-          <span class="play-btn-circle">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M8 5v14l11-7z"></path>
-            </svg>
-          </span>
-        </button>
-      </div>
-      <div class="video-body">
-        <h3 class="video-title">${item.title}</h3>
-        <p class="video-desc">${item.description}</p>
-        <div class="video-tags">
-          ${item.tools.map((tool) => `<span class="badge">${tool}</span>`).join("")}
-        </div>
-      </div>
-    `;
-    videoGrid.appendChild(card);
-  });
+    card.className = "video-card";
+    card.innerHTML =
+      `<div class="video-thumb">` +
+        `<div class="video-badges-top"><span class="pill-dark">${item.categoryLabel}</span><span class="pill-dark">${item.duration}</span></div>` +
+        `<img src="${item.thumb}" alt="${item.title}" width="540" height="720" loading="lazy" decoding="async" />` +
+        `<button class="play-overlay" type="button" aria-label="Play ${item.title}" data-play-index="${i}">` +
+          `<span class="play-btn-circle"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>` +
+        `</button>` +
+      `</div>` +
+      `<div class="video-body">` +
+        `<h3 class="video-title">${item.title}</h3>` +
+        `<p class="video-desc">${item.description}</p>` +
+        `<div class="video-tags">${item.tools.map((t) => `<span class="badge">${t}</span>`).join("")}</div>` +
+      `</div>`;
 
-  videoGrid.querySelectorAll(".play-overlay").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      openModal(Number(btn.dataset.index));
-    });
-  });
+    allCards.push(card);
+    let bucket = categoryCardsMap.get(item.category);
+    if (!bucket) {
+      bucket = new Set();
+      categoryCardsMap.set(item.category, bucket);
+    }
+    bucket.add(card);
+    frag.appendChild(card);
+  }
+
+  videoGrid.appendChild(frag);
+}
+
+function applyFilter(filter) {
+  const activeSet = filter === "all" ? null : categoryCardsMap.get(filter);
+  for (let i = 0; i < allCards.length; i++) {
+    const card = allCards[i];
+    card.classList.toggle("is-hidden", activeSet !== null && (!activeSet || !activeSet.has(card)));
+  }
 }
 
 function openModal(index) {
-  currentIndex = (index + projects.length) % projects.length;
-  const item = projects[currentIndex];
+  currentIndex = (index + PROJECTS.length) % PROJECTS.length;
+  const item = PROJECTS[currentIndex];
   modalTitle.textContent = item.title;
   modalDesc.textContent = item.description;
   modalMeta.textContent = `${item.categoryLabel} · ${item.duration} · ${item.tools.join(" / ")}`;
-  modalVideo.src = item.video;
   modalVideo.poster = item.thumb;
+  modalVideo.src = item.video;
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
@@ -157,59 +148,54 @@ function closeModal() {
   document.body.style.overflow = "";
 }
 
-filterButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    filterButtons.forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    renderProjects(btn.dataset.filter);
-  });
+// Single delegated click listeners (minimal memory & fast interaction)
+filterBar?.addEventListener("click", (e) => {
+  const btn = e.target.closest(".filter-btn");
+  if (!btn) return;
+  filterBar.querySelector(".active")?.classList.remove("active");
+  btn.classList.add("active");
+  applyFilter(btn.dataset.filter);
 });
 
-document.querySelectorAll("[data-play-id]").forEach((el) => {
-  el.addEventListener("click", () => {
-    const idx = projects.findIndex((p) => p.id === el.dataset.playId);
-    if (idx >= 0) openModal(idx);
-  });
+videoGrid?.addEventListener("click", (e) => {
+  const playBtn = e.target.closest("[data-play-index]");
+  if (playBtn) openModal(Number(playBtn.dataset.playIndex));
 });
 
-modalClose?.addEventListener("click", closeModal);
-prevVideoBtn?.addEventListener("click", () => openModal(currentIndex - 1));
-nextVideoBtn?.addEventListener("click", () => openModal(currentIndex + 1));
+document.querySelector("[data-play-id]")?.addEventListener("click", (e) => {
+  const idx = projectIndexMap.get(e.currentTarget.dataset.playId);
+  if (idx !== undefined) openModal(idx);
+});
 
 modal?.addEventListener("click", (e) => {
-  if (e.target === modal) closeModal();
+  if (e.target === modal || e.target.closest("#modalClose")) closeModal();
+  else if (e.target.closest("#prevVideoBtn")) openModal(currentIndex - 1);
+  else if (e.target.closest("#nextVideoBtn")) openModal(currentIndex + 1);
 });
 
 document.addEventListener("keydown", (e) => {
   if (!modal.classList.contains("open")) return;
   if (e.key === "Escape") closeModal();
-  if (e.key === "ArrowLeft") openModal(currentIndex - 1);
-  if (e.key === "ArrowRight") openModal(currentIndex + 1);
+  else if (e.key === "ArrowLeft") openModal(currentIndex - 1);
+  else if (e.key === "ArrowRight") openModal(currentIndex + 1);
 });
 
-// Mobile menu toggle
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
-menuToggle?.addEventListener("click", () => {
-  navLinks.classList.toggle("open");
+menuToggle?.addEventListener("click", () => navLinks.classList.toggle("open"));
+navLinks?.addEventListener("click", (e) => {
+  if (e.target.tagName === "A") navLinks.classList.remove("open");
 });
 
-navLinks?.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => navLinks.classList.remove("open"));
-});
-
-// Copy email helper
 const copyEmailBtn = document.getElementById("copyEmailBtn");
 copyEmailBtn?.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText("adithyaajay952@gmail.com");
     copyEmailBtn.textContent = "Copied!";
-    setTimeout(() => {
-      copyEmailBtn.textContent = "Copy";
-    }, 1800);
+    setTimeout(() => { copyEmailBtn.textContent = "Copy"; }, 1800);
   } catch {
     copyEmailBtn.textContent = "adithyaajay952@gmail.com";
   }
 });
 
-renderProjects("all");
+initGrid();
